@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B Marketplace - Connect. Trade. Grow.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <header class="landing-header">
+            <div class="container">
+                <nav class="flex justify-between items-center py-16">
+                    <div class="logo">
+                        <h2 class="m-0">B2B Marketplace</h2>
+                    </div>
+                    <div class="nav-buttons flex gap-16">
+                        <button class="btn btn--outline" id="login-btn">Login</button>
+                        <button class="btn btn--primary" id="register-btn">Get Started</button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Connect. Trade. Grow.</h1>
+                    <p class="hero-subtitle">The premier B2B marketplace connecting buyers and sellers with transparent, commission-based transactions.</p>
+                    
+                    <div class="role-selection">
+                        <h3>Choose Your Role</h3>
+                        <div class="role-cards">
+                            <div class="role-card" data-role="buyer">
+                                <div class="role-icon">🏢</div>
+                                <h4>I'm a Buyer</h4>
+                                <p>Find quality products from verified sellers</p>
+                                <button class="btn btn--primary btn--full-width">Start Buying</button>
+                            </div>
+                            <div class="role-card" data-role="seller">
+                                <div class="role-icon">🏭</div>
+                                <h4>I'm a Seller</h4>
+                                <p>Expand your reach and grow your business</p>
+                                <button class="btn btn--primary btn--full-width">Start Selling</button>
+                            </div>
+                            <div class="role-card" data-role="admin">
+                                <div class="role-icon">⚙️</div>
+                                <h4>Platform Admin</h4>
+                                <p>Manage and oversee the marketplace</p>
+                                <button class="btn btn--secondary btn--full-width">Admin Access</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="auth-title">Login</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div>
+                    <div class="form-group" id="role-group" style="display: none;">
+                        <label class="form-label">Role</label>
+                        <select class="form-control" id="role">
+                            <option value="">Select Role</option>
+                            <option value="buyer">Buyer</option>
+                            <option value="seller">Seller</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width" id="auth-submit">Login</button>
+                </form>
+                <div class="auth-toggle">
+                    <p><span id="auth-switch-text">Don't have an account?</span> 
+                       <button type="button" id="auth-switch" class="btn-link">Register here</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div id="subscription-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Annual Subscription</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="subscription-plan">
+                    <h4>B2B Marketplace Access</h4>
+                    <div class="price">₹12,000 <span>/year</span></div>
+                    <ul class="plan-features">
+                        <li>Unlimited product browsing</li>
+                        <li>Direct seller communication</li>
+                        <li>Invoice management</li>
+                        <li>Order tracking</li>
+                        <li>24/7 support</li>
+                    </ul>
+                    <button class="btn btn--primary btn--full-width" id="pay-subscription">Pay with Razorpay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app hidden">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-brand">
+                <h3 class="m-0">B2B Marketplace</h3>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <!-- Dynamic menu items will be inserted here -->
+            </div>
+            <div class="nav-user">
+                <span id="user-name">User</span>
+                <button class="btn btn--outline btn--sm" id="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="view active">
+                <div class="container">
+                    <h2 class="page-title">Dashboard</h2>
+                    <div id="dashboard-content">
+                        <!-- Dynamic dashboard content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <div id="products" class="view">
+                <div class="container">
+                    <div class="page-header">
+                        <h2 class="page-title">Products</h2>
+                        <div class="page-actions" id="product-actions">
+                            <!-- Dynamic based on role -->
+                        </div>
+                    </div>
+                    <div id="product-content">
+                        <!-- Dynamic product content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart -->
+            <div id="cart" class="view">
+                <div class="container">
+                    <h2 class="page-title">Shopping Cart</h2>
+                    <div id="cart-content">
+                        <div class="cart-empty">
+                            <p>Your cart is empty</p>
+                            <button class="btn btn--primary" onclick="showView('products')">Browse Products</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders -->
+            <div id="orders" class="view">
+                <div class="container">
+                    <h2 class="page-title">Orders</h2>
+                    <div id="orders-content">
+                        <!-- Dynamic orders content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat -->
+            <div id="chat" class="view">
+                <div class="container">
+                    <h2 class="page-title">Chat</h2>
+                    <div class="chat-container">
+                        <div class="chat-sidebar">
+                            <div class="chat-list" id="chat-list">
+                                <!-- Dynamic chat list -->
+                            </div>
+                        </div>
+                        <div class="chat-main">
+                            <div id="chat-messages" class="chat-messages">
+                                <div class="chat-placeholder">
+                                    <p>Select a conversation to start chatting</p>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="message-input" placeholder="Type your message..." class="form-control">
+                                <button id="send-message" class="btn btn--primary">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div id="analytics" class="view">
+                <div class="container">
+                    <h2 class="page-title">Analytics</h2>
+                    <div id="analytics-content">
+                        <!-- Dynamic analytics content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Management (Admin only) -->
+            <div id="users" class="view">
+                <div class="container">
+                    <h2 class="page-title">User Management</h2>
+                    <div id="users-content">
+                        <!-- Dynamic users content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div id="settings" class="view">
+                <div class="container">
+                    <h2 class="page-title">Settings</h2>
+                    <div id="settings-content">
+                        <!-- Dynamic settings content -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="product-modal-title">Product Details</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="product-modal-body">
+                <!-- Dynamic product details -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Product</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-product-form">
+                    <div class="form-group">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="Construction Materials">Construction Materials</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Chemicals">Chemicals</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Price (₹)</label>
+                        <input type="number" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Stock Quantity</label>
+                        <input type="number" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Add Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="message-container" class="message-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
